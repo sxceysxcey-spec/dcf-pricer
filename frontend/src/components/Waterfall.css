@@ -1,0 +1,99 @@
+.waterfall-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.waterfall-track {
+  display: flex;
+  align-items: flex-end;
+  gap: 1rem;
+  height: 220px;
+  padding: 0 0.5rem;
+}
+
+.waterfall-column {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  height: 100%;
+}
+
+.waterfall-value {
+  font-size: 0.8rem;
+  font-variant-numeric: tabular-nums;
+  color: var(--text-secondary);
+  margin-bottom: 0.35rem;
+}
+
+.waterfall-bar-slot {
+  position: relative;
+  flex: 1;
+  width: 100%;
+  display: flex;
+  align-items: flex-end;
+}
+
+.waterfall-bar {
+  position: absolute;
+  left: 10%;
+  width: 80%;
+  border-radius: 6px 6px 3px 3px;
+  transition: height 500ms cubic-bezier(0.22, 1, 0.36, 1), bottom 500ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.waterfall-bar--total {
+  background: linear-gradient(180deg, var(--accent-blue), var(--accent-blue-dim));
+}
+
+.waterfall-bar--increase {
+  background: linear-gradient(180deg, var(--accent-green), var(--accent-green-dim));
+}
+
+.waterfall-bar--decrease {
+  background: linear-gradient(180deg, var(--accent-red), var(--accent-red-dim));
+}
+
+.waterfall-label {
+  margin-top: 0.5rem;
+  font-size: 0.75rem;
+  color: var(--text-secondary);
+  text-align: center;
+}
+
+.waterfall-division {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  padding: 0.6rem 1rem;
+  border-radius: 8px;
+  background: var(--surface-2);
+  font-variant-numeric: tabular-nums;
+  opacity: 0;
+  transform: translateY(6px);
+  transition: opacity 400ms ease, transform 400ms ease;
+}
+
+.waterfall-division.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.division-operator {
+  color: var(--text-secondary);
+}
+
+.division-result {
+  font-weight: 700;
+  font-size: 1.1rem;
+  color: var(--accent-blue);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .waterfall-bar,
+  .waterfall-division {
+    transition: none !important;
+  }
+}

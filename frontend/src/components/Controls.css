@@ -1,0 +1,76 @@
+.controls {
+  background: var(--surface-1);
+  border: 1px solid var(--border-color);
+  border-radius: 12px;
+  padding: 1rem 1.25rem;
+  margin: 0 1.5rem 1.25rem;
+}
+
+.controls-row {
+  display: flex;
+  align-items: flex-end;
+  gap: 1.5rem;
+  flex-wrap: wrap;
+}
+
+.control-field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  min-width: 160px;
+}
+
+.control-field input[type="text"] {
+  background: var(--surface-2);
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  padding: 0.5rem 0.7rem;
+  font-size: 1rem;
+  letter-spacing: 0.03em;
+}
+
+.control-field input[type="range"] {
+  accent-color: var(--accent-blue);
+  width: 100%;
+}
+
+.control-label {
+  font-size: 0.78rem;
+  color: var(--text-secondary);
+  display: flex;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.control-label strong {
+  color: var(--text-primary);
+  font-variant-numeric: tabular-nums;
+}
+
+.ticker-field {
+  min-width: 120px;
+}
+
+.status-pill {
+  margin-left: auto;
+  font-size: 0.75rem;
+  padding: 0.35rem 0.75rem;
+  border-radius: 999px;
+  background: var(--surface-2);
+  color: var(--text-secondary);
+  white-space: nowrap;
+}
+
+.status-pill.is-loading {
+  color: var(--accent-yellow);
+}
+
+.status-pill.is-error {
+  color: var(--accent-red);
+}
+
+.controls-error {
+  margin-top: 0.75rem;
+  color: var(--accent-red);
+  font-size: 0.85rem;
+}

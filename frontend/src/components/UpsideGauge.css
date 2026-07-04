@@ -1,0 +1,103 @@
+.gauge-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.gauge-wrapper {
+  position: relative;
+  width: 220px;
+  height: 116px;
+  overflow: hidden;
+}
+
+.gauge-arc {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 220px;
+  height: 220px;
+  border-radius: 50%;
+  background: conic-gradient(
+    from 270deg,
+    var(--accent-red) 0deg,
+    var(--accent-yellow) 90deg,
+    var(--accent-green) 180deg,
+    transparent 180.1deg 360deg
+  );
+  mask: radial-gradient(circle at center, transparent 58%, black 59%);
+  -webkit-mask: radial-gradient(circle at center, transparent 58%, black 59%);
+}
+
+.gauge-needle {
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  width: 4px;
+  height: 96px;
+  border-radius: 2px;
+  background: var(--text-primary);
+  transform-origin: bottom center;
+  transition: transform 700ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.gauge-pivot {
+  position: absolute;
+  bottom: -7px;
+  left: 50%;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: var(--text-primary);
+  transform: translateX(-50%);
+}
+
+.gauge-scale-label {
+  position: absolute;
+  bottom: 4px;
+  font-size: 0.7rem;
+  color: var(--text-secondary);
+}
+
+.gauge-scale-label--low {
+  left: 4px;
+}
+
+.gauge-scale-label--high {
+  right: 4px;
+}
+
+.gauge-readout {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.1rem;
+}
+
+.gauge-readout-value {
+  font-size: 1.4rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.gauge-readout-label {
+  font-size: 0.8rem;
+  color: var(--text-secondary);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.gauge-readout.is-under .gauge-readout-value {
+  color: var(--accent-green);
+}
+
+.gauge-readout.is-over .gauge-readout-value {
+  color: var(--accent-red);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .gauge-needle {
+    transition: none !important;
+  }
+}

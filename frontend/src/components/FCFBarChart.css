@@ -1,0 +1,91 @@
+.fcf-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.fcf-track {
+  display: flex;
+  align-items: flex-end;
+  gap: 0.75rem;
+  height: 200px;
+  padding: 0 0.5rem;
+}
+
+.fcf-column {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  height: 100%;
+}
+
+.fcf-bar-slot {
+  position: relative;
+  flex: 1;
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+}
+
+.fcf-bar {
+  position: absolute;
+  bottom: 0;
+  border-radius: 5px 5px 2px 2px;
+  transition: height 500ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.fcf-bar--projected {
+  left: 5%;
+  width: 90%;
+  background: var(--accent-blue-dim);
+}
+
+.fcf-bar--discounted {
+  left: 22.5%;
+  width: 55%;
+  background: var(--accent-blue);
+  opacity: 0.85;
+}
+
+.fcf-year-label {
+  margin-top: 0.5rem;
+  font-size: 0.75rem;
+  color: var(--text-secondary);
+}
+
+.fcf-legend {
+  display: flex;
+  gap: 1.25rem;
+  justify-content: center;
+  font-size: 0.78rem;
+  color: var(--text-secondary);
+}
+
+.fcf-legend-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.fcf-swatch {
+  width: 12px;
+  height: 12px;
+  border-radius: 3px;
+  display: inline-block;
+}
+
+.fcf-swatch--projected {
+  background: var(--accent-blue-dim);
+}
+
+.fcf-swatch--discounted {
+  background: var(--accent-blue);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fcf-bar {
+    transition: none !important;
+  }
+}
